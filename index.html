@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>안전한 작업 - 바른 작업 자세</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Noto Sans KR',sans-serif;}
+.screen{display:none;width:100vw;height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:2vh 3vw;position:relative;overflow:hidden;}
+.screen.active{display:flex;}
+.bg-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.bg-star{position:absolute;animation:floatStar linear infinite;opacity:.7;}
+@keyframes floatStar{0%{transform:translateY(0) rotate(0);opacity:.7;}50%{opacity:1;}100%{transform:translateY(-105vh) rotate(360deg);opacity:0;}}
+.screen>*:not(.bg-stars):not(.confetti-piece):not(.burst-particle){position:relative;z-index:1;}
+
+.btn{padding:1.5vh 3vw;font-size:clamp(.95rem,2vw,1.4rem);font-family:'Noto Sans KR',sans-serif;font-weight:700;border:none;border-radius:50px;cursor:pointer;transition:all .25s;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;}
+.btn:active{transform:scale(.94);}
+.btn-primary{background:linear-gradient(135deg,#FFD700,#FFA500);color:#5a3800;box-shadow:0 4px 20px rgba(255,165,0,.35),inset 0 1px 0 rgba(255,255,255,.4);border:3px solid rgba(255,215,0,.6);}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(255,165,0,.55);transform:translateY(-2px);}
+.btn-sub{background:rgba(255,255,255,.6);color:#4a6fa5;border:2px solid rgba(74,111,165,.25);backdrop-filter:blur(6px);}
+.btn-sub:hover{background:rgba(255,255,255,.85);transform:translateY(-2px);}
+
+/* ===== STAGE 1 ===== */
+#stage1{background:linear-gradient(180deg,#7EC8E3 0%,#A8DCEF 40%,#D4F1F9 100%);}
+#stage1::before{content:'';position:absolute;bottom:8%;left:5%;width:35%;height:18%;background:rgba(255,255,255,.55);border-radius:50%;filter:blur(30px);}
+#stage1::after{content:'';position:absolute;top:15%;right:8%;width:25%;height:12%;background:rgba(255,255,255,.5);border-radius:50%;filter:blur(25px);}
+#stage1 h1{font-size:clamp(1.8rem,4.5vw,3.2rem);color:#2c5f7c;font-weight:900;margin-bottom:.5vh;}
+.title-emoji{font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:.8vh;}
+#stage1 .subtitle{color:#3a7a9b;font-size:clamp(.8rem,1.6vw,1.1rem);margin-bottom:2vh;font-weight:700;}
+.team-controls{display:flex;gap:1.5vw;margin-bottom:2vh;align-items:center;}
+.team-controls .btn{padding:1vh 2vw;font-size:clamp(.9rem,1.8vw,1.2rem);}
+.team-count-label{color:#2c5f7c;font-weight:900;font-size:clamp(1rem,2vw,1.3rem);background:rgba(255,255,255,.6);padding:.5vh 1.5vw;border-radius:50px;}
+.team-inputs{display:flex;gap:1.5vw;margin-bottom:3vh;flex-wrap:wrap;justify-content:center;max-width:95vw;overflow-x:auto;}
+.team-input-card{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:3px solid rgba(255,215,0,.4);border-radius:22px;padding:2vh 1.8vw;text-align:center;min-width:170px;max-width:200px;transition:.3s;box-shadow:0 4px 18px rgba(0,0,0,.06);animation:pop .4s ease both;}
+.team-input-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.1);}
+.team-input-card .team-icon{font-size:clamp(2rem,4vw,3rem);margin-bottom:.3vh;}
+.team-input-card label{display:block;color:#4a6fa5;font-size:clamp(.75rem,1.3vw,.95rem);margin-bottom:.8vh;font-weight:700;}
+.team-input-card input{width:100%;padding:.8vh .8vw;font-size:clamp(.9rem,1.8vw,1.2rem);border:2px solid #d0e0f0;border-radius:12px;text-align:center;font-family:'Noto Sans KR',sans-serif;font-weight:700;background:#fff;color:#2c5f7c;outline:none;transition:.3s;}
+.team-input-card input:focus{border-color:#7EC8E3;box-shadow:0 0 0 3px rgba(126,200,227,.3);}
+
+/* ===== STAGE 2 ===== */
+#stage2{background:linear-gradient(180deg,#87CEEB 0%,#B0E2FF 50%,#E0F4FF 100%);}
+#stage2::before{content:'';position:absolute;top:10%;left:10%;width:30%;height:15%;background:rgba(255,255,255,.6);border-radius:50%;filter:blur(30px);}
+#stage2 h2{font-size:clamp(1.3rem,3vw,2rem);color:#2c5f7c;margin-bottom:2vh;font-weight:900;}
+.counter-row{display:flex;gap:1.5vw;justify-content:center;flex-wrap:wrap;width:100%;max-height:78vh;overflow-y:auto;}
+.counter-card{flex:1;min-width:180px;max-width:340px;border-radius:24px;padding:2vh 1.5vw;text-align:center;position:relative;transition:.4s;overflow:hidden;border:3px solid rgba(255,215,0,.45);box-shadow:0 6px 25px rgba(0,0,0,.1);}
+.counter-card.locked{opacity:.55;filter:grayscale(.3);pointer-events:none;}
+.counter-card.locked::after{content:'🔒';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(2.5rem,5vw,4rem);z-index:10;}
+.counter-card .team-header{display:flex;align-items:center;justify-content:center;gap:.5vw;margin-bottom:.3vh;}
+.counter-card .team-emoji{font-size:clamp(1.5rem,3vw,2.2rem);}
+.counter-card .team-name{font-size:clamp(.95rem,2vw,1.4rem);color:#444;font-weight:900;}
+.counter-card .count{font-size:clamp(3.5rem,10vw,7rem);color:#333;font-weight:900;line-height:1;margin:.8vh 0;display:flex;align-items:center;justify-content:center;transition:transform .15s;}
+.counter-btns{display:flex;gap:.8vw;justify-content:center;margin-top:.8vh;flex-wrap:wrap;}
+.counter-btns .btn{min-width:55px;padding:1.1vh 1.8vw;font-size:clamp(1.1rem,2.2vw,1.5rem);border-radius:14px;}
+.btn-plus{background:#fff;color:#333;border:2px solid rgba(0,0,0,.1);box-shadow:0 3px 10px rgba(0,0,0,.08);}
+.btn-minus{background:rgba(255,255,255,.5);color:#555;border:2px solid rgba(0,0,0,.06);}
+.btn-lock{background:rgba(0,0,0,.08);color:#555;font-size:clamp(.8rem,1.4vw,1rem)!important;padding:.9vh 1.5vw!important;border:2px solid rgba(0,0,0,.06);}
+.btn-plus:hover{background:#fff;transform:translateY(-2px) scale(1.05);}
+.btn-minus:hover{background:rgba(255,255,255,.75);}
+.btn-lock:hover{background:rgba(0,0,0,.15);}
+
+/* ===== STAGE 3 ===== */
+#stage3{background:linear-gradient(180deg,#FFF8DC 0%,#FFEAA7 40%,#FFD700 100%);}
+.award-container{display:flex;flex-direction:column;align-items:center;gap:1.8vh;width:100%;max-height:70vh;overflow-y:auto;}
+#stage3 h2{font-size:clamp(1.5rem,3.5vw,2.5rem);color:#8B6914;font-weight:900;margin-bottom:2vh;}
+.award-card{display:flex;align-items:center;gap:1.5vw;padding:1.8vh 2.5vw;border-radius:20px;width:75%;max-width:620px;transition:.3s;border:3px solid rgba(255,215,0,.5);}
+.award-card.rank1{background:linear-gradient(135deg,#FFF8DC,#FFE082);color:#5a3800;font-size:clamp(1.15rem,2.5vw,1.8rem);box-shadow:0 6px 25px rgba(255,215,0,.4);transform:scale(1.03);}
+.award-card.rank2{background:linear-gradient(135deg,#f5f5f5,#e0e0e0);color:#444;font-size:clamp(1rem,2vw,1.45rem);border-color:rgba(192,192,192,.5);}
+.award-card.rank3{background:linear-gradient(135deg,#FDDCB5,#E8B88A);color:#5a3210;font-size:clamp(.95rem,1.8vw,1.3rem);border-color:rgba(205,127,50,.4);}
+.award-card.rank-other{background:rgba(255,255,255,.5);color:#666;font-size:clamp(.9rem,1.6vw,1.2rem);border-color:rgba(0,0,0,.1);}
+.award-card .medal{font-size:clamp(1.8rem,4vw,2.8rem);}
+.award-card .award-emoji{font-size:clamp(1.3rem,2.5vw,1.8rem);margin-left:.2vw;}
+.award-card .award-info{font-weight:900;}
+.award-card .award-score{margin-left:auto;font-weight:700;opacity:.7;}
+
+/* ===== STAGE 4 (QUIZ) — HIGH CONTRAST REDESIGN ===== */
+#stage4{background:linear-gradient(180deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);}
+.quiz-progress{color:#fff;font-size:clamp(.95rem,1.7vw,1.2rem);margin-bottom:1.5vh;font-weight:700;background:rgba(255,255,255,.12);padding:.6vh 2.2vw;border-radius:50px;border:1px solid rgba(255,255,255,.2);}
+.quiz-question{color:#fff;font-size:clamp(1.25rem,3.2vw,2.3rem);font-weight:900;text-align:center;margin-bottom:3vh;line-height:1.7;max-width:88%;white-space:pre-line;text-shadow:0 2px 8px rgba(0,0,0,.4);}
+.quiz-options{display:flex;gap:3vw;justify-content:center;flex-wrap:wrap;width:88%;max-width:900px;}
+.quiz-option{flex:1;min-width:260px;padding:2.8vh 2vw;font-size:clamp(1.05rem,2.1vw,1.45rem);font-family:'Noto Sans KR',sans-serif;font-weight:700;border:3px solid rgba(255,255,255,.5);border-radius:22px;background:rgba(255,255,255,.95);color:#1a1a2e;cursor:pointer;transition:all .3s;text-align:center;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 18px rgba(0,0,0,.2);}
+.quiz-option:hover:not(.dimmed):not(.wrong-shake){border-color:#FFD700;background:#fff;transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.25);}
+.quiz-option.correct{background:linear-gradient(135deg,#2ecc71,#27ae60)!important;color:#fff!important;border-color:#27ae60!important;box-shadow:0 0 40px rgba(46,204,113,.5)!important;transform:scale(1.03);}
+.quiz-option.wrong-shake{background:linear-gradient(135deg,#e74c3c,#c0392b)!important;color:#fff!important;border-color:#c0392b!important;animation:shake .5s ease;}
+.quiz-option.dimmed{opacity:.3;pointer-events:none;}
+.quiz-option.try-again{border-color:#FFD700;background:#fff;animation:pulse 1.2s infinite;box-shadow:0 0 20px rgba(255,215,0,.3);}
+.quiz-hint{margin-top:2vh;padding:1.8vh 2.8vw;background:rgba(255,255,255,.95);border:3px solid rgba(255,215,0,.6);border-radius:18px;color:#1a1a2e;font-size:clamp(.95rem,1.9vw,1.25rem);font-weight:700;line-height:1.7;max-width:85%;text-align:center;animation:fadeUp .4s ease;box-shadow:0 4px 20px rgba(0,0,0,.15);}
+#quizNext{margin-top:2.5vh;visibility:hidden;}
+#quizNext.show{visibility:visible;animation:fadeUp .4s ease;}
+.burst-particle{position:absolute;border-radius:50%;pointer-events:none;z-index:10;}
+
+/* ===== STAGE 5 ===== */
+#stage5{background:linear-gradient(180deg,#A8D5BA 0%,#C5E8D5 50%,#E0F5E9 100%);}
+#stage5 h2{font-size:clamp(1.5rem,3.5vw,2.5rem);color:#2d6a4f;font-weight:900;margin-bottom:2.5vh;}
+.summary-cards{display:flex;flex-direction:column;gap:2vh;width:88%;max-width:700px;}
+.summary-card{background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border:3px solid rgba(45,106,79,.2);border-radius:22px;padding:2.2vh 2.5vw;color:#2d4a3e;transition:.3s;box-shadow:0 4px 18px rgba(0,0,0,.06);}
+.summary-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.1);}
+.summary-card .card-icon{font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:.5vh;}
+.summary-card .card-title{font-size:clamp(1rem,2vw,1.35rem);font-weight:900;margin-bottom:.4vh;color:#2d6a4f;}
+.summary-card .card-desc{font-size:clamp(.85rem,1.5vw,1.05rem);color:#4a7c6a;line-height:1.7;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pop{0%{transform:scale(.7);opacity:0;}60%{transform:scale(1.06);}100%{transform:scale(1);opacity:1;}}
+@keyframes confettiDrop{0%{transform:translateY(-10vh) rotate(0);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-12px);}40%{transform:translateX(12px);}60%{transform:translateX(-8px);}80%{transform:translateX(8px);}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,.3);}50%{box-shadow:0 0 20px 5px rgba(255,215,0,.2);}}
+.animate-in{animation:fadeUp .5s ease both;}
+.animate-pop{animation:pop .45s ease both;}
+.confetti-piece{position:absolute;top:0;animation:confettiDrop linear forwards;pointer-events:none;border-radius:2px;z-index:5;}
+
+@media(max-width:768px){
+  .counter-row{flex-direction:column;align-items:center;}
+  .counter-card{min-width:88%;max-width:95%;}
+  .counter-card .count{font-size:clamp(3.5rem,16vw,6rem);}
+  .quiz-options{flex-direction:column;align-items:center;}
+  .quiz-option{min-width:88%;}
+  .award-card{width:92%;}
+  .team-inputs{flex-direction:column;align-items:center;}
+  .team-input-card{min-width:75%;max-width:90%;}
+}
+</style>
+</head>
+<body>
+
+<!-- STAGE 1 -->
+<div id="stage1" class="screen active">
+  <div class="bg-stars" id="stars1"></div>
+  <div class="title-emoji">🏐</div>
+  <h1>안전한 작업</h1>
+  <p class="subtitle">바른 작업 자세를 배워 봅시다! 팀 이름을 입력하고 게임을 시작하세요.</p>
+  <div class="team-controls">
+    <button class="btn btn-sub" onclick="removeTeam()">− 팀 빼기</button>
+    <span class="team-count-label" id="teamCountLabel">3팀</span>
+    <button class="btn btn-sub" onclick="addTeam()">+ 팀 추가</button>
+  </div>
+  <div class="team-inputs" id="teamInputs"></div>
+  <button class="btn btn-primary" onclick="startGame()">게임 시작 →</button>
+</div>
+
+<!-- STAGE 2 -->
+<div id="stage2" class="screen">
+  <div class="bg-stars" id="stars2"></div>
+  <h2>🏐 공 주고받기 카운터</h2>
+  <div class="counter-row" id="counterRow"></div>
+</div>
+
+<!-- STAGE 3 -->
+<div id="stage3" class="screen">
+  <div class="bg-stars" id="stars3"></div>
+  <h2>🏆 시상식</h2>
+  <div class="award-container" id="awardContainer"></div>
+  <button class="btn btn-primary" style="margin-top:3vh;" onclick="goStage(4)">다음 → 바른 자세 퀴즈 풀기</button>
+</div>
+
+<!-- STAGE 4 -->
+<div id="stage4" class="screen">
+  <div class="quiz-progress" id="quizProgress"></div>
+  <div class="quiz-question" id="quizQuestion"></div>
+  <div class="quiz-options" id="quizOptions"></div>
+  <div id="quizHintArea"></div>
+  <button class="btn btn-primary" id="quizNext" onclick="nextQuiz()">다음 질문 →</button>
+</div>
+
+<!-- STAGE 5 -->
+<div id="stage5" class="screen">
+  <div class="bg-stars" id="stars5"></div>
+  <h2>오늘 배운 것 🎯</h2>
+  <div class="summary-cards">
+    <div class="summary-card animate-in" style="animation-delay:.1s"><div class="card-icon">🧍</div><div class="card-title">바른 자세가 안전의 시작!</div><div class="card-desc">허리를 곧게 펴고, 발을 바닥에 편안히 딛는 것이 기본입니다.</div></div>
+    <div class="summary-card animate-in" style="animation-delay:.25s"><div class="card-icon">📦</div><div class="card-title">물건은 몸 가까이, 높은 곳은 발 받침대!</div><div class="card-desc">작업할 물건은 몸 정면 가까이에 두고, 높은 곳은 무리하지 말고 발 받침대를 사용합니다.</div></div>
+    <div class="summary-card animate-in" style="animation-delay:.4s"><div class="card-icon">🤸</div><div class="card-title">중간중간 스트레칭!</div><div class="card-desc">오래 같은 자세로 있으면 몸이 아파요. 틈틈이 스트레칭으로 몸을 풀어 줍니다.</div></div>
+    <div class="summary-card animate-in" style="animation-delay:.55s"><div class="card-icon">👟</div><div class="card-title">편안한 신발, 안전한 발</div><div class="card-desc">높은 굽은 위험해요. 바닥이 편안한 신발을 신고 작업합니다.</div></div>
+  </div>
+  <button class="btn btn-primary" style="margin-top:3vh;" onclick="resetAll()">🔄 처음으로</button>
+</div>
+
+<script>
+// ========== AUDIO ==========
+let audioCtx;
+function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function playTone(f,d,t='sine',v=.25){const c=getAudioCtx(),o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.setValueAtTime(f,c.currentTime);g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);}
+function sfxPlus(){playTone(587,.1);setTimeout(()=>playTone(740,.1),50);setTimeout(()=>playTone(880,.14),100);}
+function sfxMinus(){playTone(440,.12,'triangle');setTimeout(()=>playTone(330,.12,'triangle'),70);}
+function sfxLock(){playTone(660,.07);setTimeout(()=>playTone(880,.07),45);setTimeout(()=>playTone(1100,.18),90);}
+function sfxCorrect(){playTone(523,.09);setTimeout(()=>playTone(659,.09),90);setTimeout(()=>playTone(784,.09),180);setTimeout(()=>playTone(1047,.22),270);}
+function sfxWrong(){playTone(220,.28,'square',.18);setTimeout(()=>playTone(200,.28,'square',.13),130);}
+function sfxFanfare(){[[523,0],[659,.14],[784,.28],[1047,.46]].forEach(([f,d])=>setTimeout(()=>playTone(f,.28,'triangle',.22),d*1000));setTimeout(()=>{playTone(1047,.12,'triangle',.18);setTimeout(()=>playTone(1175,.12,'triangle',.18),110);setTimeout(()=>playTone(1319,.38,'triangle',.22),220);},750);setTimeout(()=>{playTone(784,.08,'sine',.12);playTone(1047,.08,'sine',.12);playTone(1319,.45,'sine',.18);},1400);}
+function sfxShortFanfare(){playTone(784,.1,'triangle',.18);setTimeout(()=>playTone(988,.1,'triangle',.18),90);setTimeout(()=>playTone(1175,.1,'triangle',.18),180);setTimeout(()=>playTone(1319,.28,'triangle',.22),270);}
+function sfxPop(){playTone(800,.06);setTimeout(()=>playTone(1200,.08),40);}
+
+// ========== BG STARS ==========
+function spawnBgStars(id,n=12){const c=document.getElementById(id);if(!c)return;c.innerHTML='';const em=['⭐','✦','✧','★','☆','✶'];const co=['#FFD700','#FF6B6B','#4ECDC4','#A29BFE','#FD79A8','#fff','#87CEEB'];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='bg-star';s.textContent=em[~~(Math.random()*em.length)];s.style.left=Math.random()*100+'%';s.style.top=(100+Math.random()*20)+'%';s.style.fontSize=(.7+Math.random()*1.2)+'rem';s.style.color=co[~~(Math.random()*co.length)];s.style.animationDuration=(8+Math.random()*15)+'s';s.style.animationDelay=Math.random()*10+'s';c.appendChild(s);}}
+
+// ========== BURST ==========
+function burstAt(x,y,container){const co=['#FFD700','#FF6B6B','#4ECDC4','#A29BFE','#FD79A8','#2ecc71','#fff'];for(let i=0;i<24;i++){const p=document.createElement('div');p.className='burst-particle';const a=Math.random()*Math.PI*2,dist=60+Math.random()*120;p.style.left=x+'px';p.style.top=y+'px';p.style.background=co[~~(Math.random()*co.length)];const sz=(6+Math.random()*10)+'px';p.style.width=sz;p.style.height=sz;p.style.borderRadius=Math.random()>.4?'50%':'3px';p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) scale(0)`,opacity:0}],{duration:600+Math.random()*300,easing:'ease-out',fill:'forwards'});container.appendChild(p);setTimeout(()=>p.remove(),1000);}}
+
+// ========== TEAM CONFIG ==========
+const EMOJI_POOL=['🍎','🍀','🔮','⭐','🌈','🍊','🦋','🌻','🐳','🎀'];
+const COLOR_POOL=[
+  ['#FF9A9E','#FECFEF'],['#A8E6CF','#DCEDC1'],['#C3B1E1','#E8D5F5'],
+  ['#FFF3B0','#FFE082'],['#FDCB82','#FFE5B4'],['#FFB7B2','#FFDAC1'],
+  ['#B5EAD7','#C7F9E8'],['#E2F0CB','#F0F7DA'],['#89CFF0','#BDE0FE'],
+  ['#F3C4FB','#E8D5F5']
+];
+const MIN_TEAMS=2, MAX_TEAMS=8;
+let teamCount=3;
+let teams=[];
+let currentQuiz=0, quizAnswered=false;
+
+const quizData=[
+  {q:"서서 작업할 때\n허리는 어떻게 해야 할까요?",
+   opts:["① 허리를 곧게 펴고 서서 작업한다","② 허리를 앞으로 구부리고 작업한다"],
+   ans:0,
+   hint:"허리를 구부리면 허리가 아프고 다칠 수 있어요!\n허리를 곧게 펴야 오래 서서도 안전하게 작업할 수 있습니다."},
+  {q:"어깨보다 높은 곳에서 작업할 때\n어떻게 해야 할까요?",
+   opts:["① 팔을 무리하게 위로 뻗어서 작업한다","② 발 받침대를 사용하여 높이를 조절한다"],
+   ans:1,
+   hint:"팔을 무리하게 뻗으면 어깨와 팔이 다칠 수 있어요!\n발 받침대로 높이를 맞추면 안전하고 편하게 작업할 수 있습니다."},
+  {q:"작업할 물건은\n어디에 두는 것이 좋을까요?",
+   opts:["① 몸에서 멀리 두어 팔을 뻗어 작업한다","② 몸 정면 가까이 두고 작업한다"],
+   ans:1,
+   hint:"물건이 멀리 있으면 팔과 허리에 무리가 가요!\n몸 정면 가까이에 두면 편하고 안전하게 작업할 수 있습니다."},
+  {q:"오래 서서 작업한 뒤\n피로를 풀려면 어떻게 해야 할까요?",
+   opts:["① 중간에 스트레칭으로 몸을 풀어 준다","② 쉬지 않고 계속 같은 자세로 서 있는다"],
+   ans:0,
+   hint:"같은 자세로 계속 있으면 근육이 뭉치고 피로가 쌓여요!\n중간중간 스트레칭을 하면 몸이 풀리고 다치지 않습니다."},
+  {q:"서서 작업할 때\n발은 어떻게 해야 할까요?",
+   opts:["① 발을 바닥에 붙이고 편안한 신발을 신는다","② 높은 굽의 신발을 신고 발끝으로 서 있는다"],
+   ans:0,
+   hint:"높은 굽은 넘어지기 쉽고 발이 아파요!\n편안한 신발을 신고 발을 바닥에 안정적으로 딛는 것이 안전합니다."}
+];
+
+// ========== STAGE 1: DYNAMIC TEAM SETUP ==========
+function renderTeamInputs(){
+  const wrap=document.getElementById('teamInputs');
+  wrap.innerHTML='';
+  document.getElementById('teamCountLabel').textContent=teamCount+'팀';
+  for(let i=0;i<teamCount;i++){
+    const card=document.createElement('div');
+    card.className='team-input-card';
+    card.style.animationDelay=i*.08+'s';
+    const existing=teams[i];
+    const name=existing?existing.name:('팀 '+'ABCDEFGH'[i]);
+    card.innerHTML=`<div class="team-icon">${EMOJI_POOL[i]}</div><label>${i+1}팀</label><input type="text" id="name${i}" value="${esc(name)}" maxlength="10">`;
+    wrap.appendChild(card);
+  }
+}
+function addTeam(){
+  if(teamCount>=MAX_TEAMS)return;
+  saveCurrentNames();
+  teamCount++;
+  teams.push({name:'팀 '+'ABCDEFGH'[teamCount-1],count:0,locked:false});
+  renderTeamInputs();
+  sfxPop();
+}
+function removeTeam(){
+  if(teamCount<=MIN_TEAMS)return;
+  saveCurrentNames();
+  teamCount--;
+  teams=teams.slice(0,teamCount);
+  renderTeamInputs();
+  sfxPop();
+}
+function saveCurrentNames(){
+  for(let i=0;i<teamCount;i++){
+    const el=document.getElementById('name'+i);
+    if(!teams[i])teams[i]={name:'',count:0,locked:false};
+    if(el)teams[i].name=el.value.trim()||('팀 '+'ABCDEFGH'[i]);
+  }
+}
+
+// ========== NAV ==========
+function goStage(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('stage'+n).classList.add('active');
+  if(n!==4)spawnBgStars('stars'+n,n===3?20:12);
+  if(n===3){showAwards();sfxFanfare();}
+  if(n===4){currentQuiz=0;quizAnswered=false;showQuiz();}
+}
+
+// ========== STAGE 1 START ==========
+function startGame(){
+  saveCurrentNames();
+  teams=teams.slice(0,teamCount);
+  for(let i=0;i<teamCount;i++){
+    if(!teams[i])teams[i]={name:'팀 '+'ABCDEFGH'[i],count:0,locked:false};
+    teams[i].count=0;teams[i].locked=false;
+  }
+  buildCounters();goStage(2);
+}
+
+// ========== STAGE 2 ==========
+function buildCounters(){
+  const row=document.getElementById('counterRow');row.innerHTML='';
+  teams.forEach((t,i)=>{
+    const [c1,c2]=COLOR_POOL[i%COLOR_POOL.length];
+    const card=document.createElement('div');
+    card.className='counter-card animate-pop';
+    card.style.animationDelay=i*.1+'s';
+    card.style.background=`linear-gradient(160deg,${c1} 0%,${c2} 100%)`;
+    card.id='card'+i;
+    card.innerHTML=`<div class="team-header"><span class="team-emoji">${EMOJI_POOL[i]}</span><span class="team-name">${esc(t.name)}</span></div><div class="count" id="count${i}">0</div><div class="counter-btns"><button class="btn btn-minus" onclick="changeCount(${i},-1)">−</button><button class="btn btn-plus" onclick="changeCount(${i},1)">＋</button><button class="btn btn-lock" id="lockBtn${i}" onclick="lockTeam(${i})">완료</button></div>`;
+    row.appendChild(card);
+  });
+}
+function changeCount(i,d){if(teams[i].locked)return;teams[i].count=Math.max(0,teams[i].count+d);const el=document.getElementById('count'+i);el.textContent=teams[i].count;d>0?sfxPlus():sfxMinus();el.style.transform='scale(1.18)';setTimeout(()=>el.style.transform='scale(1)',140);}
+function lockTeam(i){if(teams[i].locked)return;teams[i].locked=true;document.getElementById('card'+i).classList.add('locked');document.getElementById('lockBtn'+i).textContent='🔒';sfxLock();if(teams.every(t=>t.locked))setTimeout(()=>goStage(3),600);}
+
+// ========== STAGE 3 ==========
+function showAwards(){
+  const sorted=[...teams.map((t,i)=>({...t,emoji:EMOJI_POOL[i]}))].sort((a,b)=>b.count-a.count);
+  let ranks=[];sorted.forEach((t,i)=>{ranks.push(i===0?1:(sorted[i].count===sorted[i-1].count?ranks[i-1]:i+1));});
+  const medals=['🥇','🥈','🥉'];const labels=['1등','2등','3등'];
+  const cont=document.getElementById('awardContainer');cont.innerHTML='';
+  sorted.forEach((t,i)=>{
+    const r=ranks[i];const isTie=ranks.filter(x=>x===r).length>1;
+    const card=document.createElement('div');
+    const rc=r<=3?'rank'+r:'rank-other';
+    card.className=`award-card ${rc} animate-pop`;card.style.animationDelay=i*.15+'s';
+    const medal=r<=3?medals[r-1]:'🏅';
+    const label=(isTie?'공동 ':'')+(r<=3?labels[r-1]:r+'등');
+    card.innerHTML=`<span class="medal">${medal}</span><span class="award-emoji">${t.emoji}</span><span class="award-info">${label} — ${esc(t.name)}</span><span class="award-score">${t.count}회</span>`;
+    cont.appendChild(card);
+  });
+  spawnConfetti();
+}
+function spawnConfetti(){const co=['#ffd700','#ff6b6b','#4ecdc4','#a29bfe','#fd79a8','#fff','#87ceeb'];const c=document.getElementById('stage3');for(let i=0;i<55;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.left=Math.random()*100+'%';p.style.background=co[~~(Math.random()*co.length)];p.style.animationDuration=(2+Math.random()*3)+'s';p.style.animationDelay=Math.random()*2+'s';const sz=(6+Math.random()*9)+'px';p.style.width=sz;p.style.height=sz;p.style.borderRadius=Math.random()>.5?'50%':'2px';c.appendChild(p);setTimeout(()=>p.remove(),6000);}}
+
+// ========== STAGE 4 ==========
+function showQuiz(){
+  quizAnswered=false;const q=quizData[currentQuiz];
+  document.getElementById('quizProgress').textContent=`${currentQuiz+1} / ${quizData.length}`;
+  document.getElementById('quizQuestion').textContent=q.q;
+  document.getElementById('quizHintArea').innerHTML='';
+  const od=document.getElementById('quizOptions');od.innerHTML='';
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-option animate-pop';b.style.animationDelay=i*.12+'s';b.textContent=o;b.onclick=function(e){answerQuiz(i,e);};od.appendChild(b);});
+  const nb=document.getElementById('quizNext');nb.classList.remove('show');nb.textContent=currentQuiz<quizData.length-1?'다음 질문 →':'수업 정리 보기 →';
+}
+function answerQuiz(chosen){
+  if(quizAnswered)return;
+  const q=quizData[currentQuiz];const btns=document.querySelectorAll('#quizOptions .quiz-option');
+  if(chosen===q.ans){
+    quizAnswered=true;btns[chosen].classList.add('correct');btns.forEach((b,i)=>{if(i!==chosen)b.classList.add('dimmed');});
+    sfxCorrect();
+    const rect=btns[chosen].getBoundingClientRect(),sr=document.getElementById('stage4').getBoundingClientRect();
+    burstAt(rect.left-sr.left+rect.width/2,rect.top-sr.top+rect.height/2,document.getElementById('stage4'));
+    showHint(q.hint,true);document.getElementById('quizNext').classList.add('show');
+  }else{
+    sfxWrong();btns[chosen].classList.add('wrong-shake');btns[chosen].classList.add('dimmed');
+    setTimeout(()=>{btns[chosen].classList.remove('wrong-shake');btns[q.ans].classList.add('try-again');},600);
+    showHint(q.hint,false);
+  }
+}
+function showHint(text,ok){document.getElementById('quizHintArea').innerHTML=`<div class="quiz-hint">${ok?'🎉':'💡'} ${esc(text).replace(/\n/g,'<br>')}</div>`;}
+function nextQuiz(){currentQuiz++;if(currentQuiz>=quizData.length){sfxShortFanfare();setTimeout(()=>goStage(5),450);}else showQuiz();}
+
+// ========== RESET ==========
+function resetAll(){
+  teams.forEach(t=>{t.count=0;t.locked=false;});
+  currentQuiz=0;quizAnswered=false;
+  renderTeamInputs();goStage(1);
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+// ========== INIT ==========
+for(let i=0;i<teamCount;i++)teams.push({name:'팀 '+'ABCDEFGH'[i],count:0,locked:false});
+renderTeamInputs();spawnBgStars('stars1',12);
+</script>
+</body>
+</html>
